@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园助手首页</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="index.html" class="active">首页</a>
+        <a href="#news">校园资讯</a>
+        <a href="#courses">课程表</a>
+        <a href="pages/clock.html">校园时钟</a>
+        <a href="pages/age.html">成年判断</a>
+        <a href="pages/day.html">星期判断</a>
+        <a href="pages/profile.html">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="pages/login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <!-- 轮播图：纯 CSS 关键帧动画，三张图自动切换 -->
+  <div class="container">
+    <div class="carousel">
+      <img src="assets/two.jpg" alt="校园操场与体育馆">
+      <img src="assets/three.jpg" alt="校园湖畔的黑天鹅">
+      <img src="assets/one.png" alt="校园宣传横幅">
+      <div class="carousel-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主体：资讯 / 课程表卡片 -->
+  <main class="container">
+    <section id="news" class="panel">
+      <h2>📰 校园资讯</h2>
+      <div class="card-list">
+        <article class="card news-card">
+          <div class="news-head">
+            <h3>运动会报名</h3>
+            <span class="badge">11-20</span>
+          </div>
+          <p>秋季运动会开始报名，快来为班级争光！</p>
+        </article>
+        <article class="card news-card">
+          <div class="news-head">
+            <h3>图书馆新书</h3>
+            <span class="badge">11-18</span>
+          </div>
+          <p>本月新增 200 册图书，欢迎同学们借阅。</p>
+        </article>
+        <article class="card news-card">
+          <div class="news-head">
+            <h3>社团招新</h3>
+            <span class="badge">11-15</span>
+          </div>
+          <p>动漫社、篮球社等 20 个社团等你加入。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="courses" class="panel">
+      <h2>📅 今日课程</h2>
+      <div class="card-list">
+        <article class="card course-card">
+          <div>
+            <h3>前端开发</h3>
+            <p class="course-meta">08:00 - 09:40 · 王老师</p>
+          </div>
+          <span class="room">A101</span>
+        </article>
+        <article class="card course-card">
+          <div>
+            <h3>数据库</h3>
+            <p class="course-meta">10:00 - 11:40 · 李老师</p>
+          </div>
+          <span class="room">B205</span>
+        </article>
+        <article class="card course-card">
+          <div>
+            <h3>英语</h3>
+            <p class="course-meta">14:00 - 15:40 · 张老师</p>
+          </div>
+          <span class="room">C301</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+</body>
+
+</html>

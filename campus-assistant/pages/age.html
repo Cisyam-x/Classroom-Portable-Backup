@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成年判断 - 校园助手</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#news">校园资讯</a>
+        <a href="../index.html#courses">课程表</a>
+        <a href="clock.html">校园时钟</a>
+        <a href="age.html" class="active">成年判断</a>
+        <a href="day.html">星期判断</a>
+        <a href="profile.html">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <main class="container main-single">
+    <!-- 结果卡片：由 js/age.js 用三元表达式更新 -->
+    <section class="age-card">
+      <p class="age-result" id="age-result">🎉 成年</p>
+      <p class="age-expr" id="age-expr">20 >= 18 ? "成年" : "未成年"</p>
+      <p class="age-note" id="age-note">条件成立（true），取 ? 前面的值</p>
+    </section>
+
+    <!-- 输入年龄 + 课件同款代码展示 -->
+    <section class="panel age-panel">
+      <h2>🪪 成年判断（三元表达式）</h2>
+      <form class="age-form" id="age-form">
+        <div class="form-row">
+          <label for="age-input">请输入年龄</label>
+          <input type="number" id="age-input" min="0" max="150" value="20" required>
+        </div>
+        <button type="submit" class="btn">判 断</button>
+      </form>
+      <p class="age-tip" id="age-tip"></p>
+
+      <pre class="age-code"><code>// 条件 ? 成立 : 不成立
+let age = <span id="code-age">20</span>;
+let res = age >= 18 ? <span id="code-true" class="hit">"成年"</span> : <span id="code-false">"未成年"</span>;
+console.log(res);</code></pre>
+    </section>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+  <!-- 单独的 JS 文件：三元表达式判断成年 / 未成年 -->
+  <script src="../js/age.js"></script>
+
+</body>
+
+</html>

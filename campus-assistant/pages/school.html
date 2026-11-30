@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XX学校 - 校园首页</title>
+</head>
+
+<body>
+  <!-- 页面头部：网站标题、LOGO、主导航 -->
+  <header class="site-header">
+    <div class="logo">
+      <h1>XX职业技术学院</h1>
+    </div>
+    <!-- 主导航区域 -->
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="/">首页</a></li>
+        <li><a href="/news">校园资讯</a></li>
+        <li><a href="/course">教学课程</a></li>
+        <li><a href="/student">学生服务</a></li>
+        <li><a href="/about">学校简介</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 页面主体内容，一个页面只允许一个main -->
+  <main>
+    <!-- 轮播图区域 -->
+    <section class="banner" aria-label="校园轮播图">
+      <div class="carousel">
+        <figure>
+          <img src="campus1.jpg" alt="校园风景">
+          <figcaption>校园风光</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 资讯+课表 内容容器 -->
+    <div class="content-wrap">
+      <!-- 校园资讯列表 -->
+      <section class="news-section">
+        <h2>校园资讯</h2>
+        <ul class="news-list">
+          <!-- 单条资讯使用article，代表独立完整内容 -->
+          <article class="news-item">
+            <h3><a href="/news/1">2026秋季开学通知</a></h3>
+            <time datetime="2026-09-01">2026-09-01</time>
+            <p>新学期报到安排及相关注意事项……</p>
+          </article>
+          <article class="news-item">
+            <h3><a href="/news/2">校园技能大赛报名通知</a></h3>
+            <time datetime="2026-09-05">2026-09-05</time>
+            <p>关于举办校级专业技能竞赛的通知……</p>
+          </article>
+        </ul>
+      </section>
+
+      <!-- 本周课程表 -->
+      <section class="course-section">
+        <h2>本周课程表</h2>
+        <table>
+          <caption>学生个人课程表</caption>
+          <thead>
+            <tr>
+              <th>节次</th>
+              <th>周一</th>
+              <th>周二</th>
+              <th>周三</th>
+              <th>周四</th>
+              <th>周五</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第1-2节</td>
+              <td>前端开发</td>
+              <td>数据库</td>
+              <td>英语</td>
+              <td>计算机网络</td>
+              <td>自习</td>
+            </tr>
+            <tr>
+              <td>第3-4节</td>
+              <td>体育</td>
+              <td>前端开发</td>
+              <td>思政</td>
+              <td>自习</td>
+              <td>数据库</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <!-- 页面底部：版权、备案、联系方式 -->
+  <footer class="site-footer">
+    <section class="footer-info">
+      <h2>联系我们</h2>
+      <address>
+        地址：XX市XX区XX大道100号<br>
+        电话：0516-XXXXXXX
+      </address>
+    </section>
+    <div class="copyright">
+      <p>© 2026 XX职业技术学院 版权所有</p>
+      <p>苏ICP备XXXXXXXX号</p>
+    </div>
+  </footer>
+</body>
+
+</html>

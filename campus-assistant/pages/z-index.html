@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>z-index</title>
+</head>
+
+<body>
+  <div style="position:relative;z-index:2;width:200px;height:200px;background:#409eff;">
+    父A z=2
+    <div style="position:absolute;z-index:100;width:100px;height:100px;background:red;">子 z=100</div>
+  </div>
+  <div style="position:relative;z-index:3;width:200px;height:200px;background:#67c23a;margin-top:-100px;">
+    父B z=3，它整体比父A高，哪怕A里面子元素z=100，也盖不住父B
+  </div>
+
+</body>
+
+</html>

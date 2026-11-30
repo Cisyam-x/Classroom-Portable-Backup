@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 校园助手</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#news">校园资讯</a>
+        <a href="../index.html#courses">课程表</a>
+        <a href="clock.html">校园时钟</a>
+        <a href="age.html">成年判断</a>
+        <a href="day.html">星期判断</a>
+        <a href="profile.html" class="active">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <main class="container main-single">
+    <!-- 个人信息卡片 -->
+    <section class="profile-card">
+      <img class="avatar" src="../assets/icon-512.png" alt="用户头像">
+      <div class="profile-info">
+        <h1>吴同学</h1>
+        <p>学号 2531430433 · 前计算机 2504 班</p>
+        <span class="tag">在校生</span>
+        <span class="tag">计算机应用技术</span>
+      </div>
+    </section>
+
+    <!-- 数据统计 -->
+    <section class="stats">
+      <div class="stat"><strong>12</strong><span>本周课程</span></div>
+      <div class="stat"><strong>2</strong><span>加入社团</span></div>
+      <div class="stat"><strong>3</strong><span>未读消息</span></div>
+    </section>
+
+    <!-- 我的课程 / 账号设置 -->
+    <div class="profile-grid">
+      <section class="panel">
+        <h2>📅 我的课程</h2>
+        <div class="card-list">
+          <div class="course-row">
+            <div>
+              <h3>前端开发</h3>
+              <p class="course-meta">周一 08:30 - 10:00 · 老师</p>
+            </div>
+            <span class="room">A101</span>
+          </div>
+          <div class="course-row">
+            <div>
+              <h3>前端开发</h3>
+              <p class="course-meta">周一 10:20 - 11:50 · 老师</p>
+            </div>
+            <span class="room">B205</span>
+          </div>
+          <div class="course-row">
+            <div>
+              <h3>体育</h3>
+              <p class="course-meta">周一 15:50 - 17:30 · 老师</p>
+            </div>
+            <span class="room">C301</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>⚙️ 账号设置</h2>
+        <div class="card-list">
+          <a class="setting-item" href="#">修改密码 <span class="arrow">›</span></a>
+          <a class="setting-item" href="#">绑定邮箱 <span class="arrow">›</span></a>
+          <a class="setting-item" href="#">消息通知 <span class="arrow">›</span></a>
+          <a class="btn btn-danger btn-block" href="login.html">退出登录</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+</body>
+
+</html>

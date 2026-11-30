@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园时钟 - 校园助手</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#news">校园资讯</a>
+        <a href="../index.html#courses">课程表</a>
+        <a href="clock.html" class="active">校园时钟</a>
+        <a href="age.html">成年判断</a>
+        <a href="day.html">星期判断</a>
+        <a href="profile.html">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <main class="container main-single">
+    <!-- 时钟卡片：时间与问候语由 js/clock.js 每秒自动更新 -->
+    <section class="clock-card">
+      <p class="clock-greeting" id="clock-greeting">你好，同学！</p>
+      <p class="clock-time" id="clock-time">--:--:--</p>
+      <p class="clock-date" id="clock-date">正在读取当前时间…</p>
+    </section>
+
+    <!-- 问候规则：if / else if / else 三个分支，JS 高亮当前命中的分支 -->
+    <section class="panel clock-rules">
+      <h2>📖 问候规则（if / else if / else）</h2>
+      <p class="rule-tip">const hour = new Date().getHours(); 当前 hour = <strong id="hour-now">-</strong></p>
+      <div class="card-list">
+        <div class="rule-row" id="rule-morning">
+          <code>if (hour &lt; 12)</code>
+          <span class="greet">🌅 上午好</span>
+        </div>
+        <div class="rule-row" id="rule-afternoon">
+          <code>else if (hour &lt; 18)</code>
+          <span class="greet">☀️ 下午好</span>
+        </div>
+        <div class="rule-row" id="rule-evening">
+          <code>else</code>
+          <span class="greet">🌙 晚上好</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+  <!-- 单独的 JS 文件：自动显示当前时间与问候语 -->
+  <script src="../js/clock.js"></script>
+
+</body>
+
+</html>
