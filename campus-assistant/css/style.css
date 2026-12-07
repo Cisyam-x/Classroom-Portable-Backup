@@ -98,7 +98,8 @@ h2 {
 .main-nav {
   display: flex;
   flex: 1;
-  gap: 26px;
+  flex-wrap: wrap;   /* 宽度不够时按整项换行，不挤断文字 */
+  gap: 4px 18px;
 }
 
 .main-nav a {
@@ -107,6 +108,7 @@ h2 {
   text-decoration: none;
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
+  white-space: nowrap; /* 导航文字不换行截断 */
   transition: color .25s ease, border-color .25s ease; /* 悬停过渡 */
 }
 
@@ -1228,6 +1230,13 @@ section[id] {
 
   .clock-time {
     font-size: 52px;
+  }
+}
+
+/* 中屏（769~960px）：导航 9 项需换行成两行，给固定导航留高度 */
+@media (min-width: 769px) and (max-width: 960px) {
+  :root {
+    --header-h: 92px;
   }
 }
 
