@@ -1202,6 +1202,20 @@ section[id] {
   flex: 1 1 120px;
 }
 
+/* 表单调用结果行 */
+.func-out {
+  margin-top: 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  color: var(--c-primary-2);
+}
+
+.func-console-tip {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
 /* 课件同款深色代码块 */
 .func-code {
   margin-top: 14px;

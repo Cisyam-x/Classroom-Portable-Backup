@@ -38,9 +38,9 @@
       <p class="func-note">function 关键字定义 · return 返回结果，函数到此结束</p>
     </section>
 
-    <!-- 1. 函数声明：课件同款 add + 传实参调用 -->
+    <!-- 1. 函数声明 -->
     <section class="panel func-panel">
-      <h2>🧮 函数声明（function 关键字）</h2>
+      <h2>🧮 1. 函数声明（function 关键字）</h2>
       <p class="day-sub">先定义，后调用；<strong>声明式函数有函数提升，可以先调用再定义</strong>。改两个实参，点按钮调用 add</p>
 
       <form class="func-form" id="func-form">
@@ -66,40 +66,35 @@ function add(a, b) {
 // 调用函数: 传入实参
 let res = add(10, 20);
 console.log(res); // 输出 30</code></pre>
+      <p class="func-console-tip">按 F12 打开控制台：页面加载时输出课件同款 5 行 —— 30 / 32 / 42 / 你好, 同学! / 你好, 吴同学!</p>
     </section>
 
-    <!-- 2. 三个要点实测 -->
+    <!-- 2. 函数表达式 -->
     <section class="panel func-panel">
-      <h2>📌 要点实测（页面直接跑给你看）</h2>
-      <p class="day-sub">结果由 js/function.js 真实执行得出；勾选底部开关可把结果打印到控制台</p>
+      <h2>📦 2. 函数表达式（函数当值赋给变量）</h2>
+      <p class="day-sub"><strong>没有提升，必须先定义再调用</strong>；定义前调用会报错（见下方实测）</p>
+
+      <form class="func-form" id="sub-form">
+        <div class="form-row">
+          <label for="sub-a">实参 a</label>
+          <input type="number" id="sub-a" step="any" value="50" required>
+        </div>
+        <div class="form-row">
+          <label for="sub-b">实参 b</label>
+          <input type="number" id="sub-b" step="any" value="18" required>
+        </div>
+        <button type="submit" class="btn">调用 sub</button>
+      </form>
+      <p class="day-tip" id="sub-tip"></p>
+      <p class="func-out" id="sub-out"></p>
+
+      <pre class="func-code"><code>const sub = function(a, b) {
+  return a - b;
+}
+console.log(sub(50, 18)); // 32</code></pre>
 
       <div class="func-demo">
-        <h3>① 函数提升：先调用，后定义</h3>
-        <p id="func-hoist"></p>
-      </div>
-      <div class="func-demo">
-        <h3>② 不写 return：默认返回 undefined</h3>
-        <p id="func-undef"></p>
-      </div>
-    </section>
-
-    <!-- 3. 函数表达式 -->
-    <section class="panel func-panel">
-      <h2>📦 函数表达式（函数当值赋给变量）</h2>
-      <p class="day-sub">函数表达式<strong>没有提升</strong>，必须先定义后调用；定义前调用会报错</p>
-
-      <pre class="func-code"><code>// 函数表达式: 函数当值, 赋给变量
-const addExpr = function (a, b) {
-  return a + b;
-};
-const exprOk = addExpr(3, 4); // 7, 先定义后调用
-
-// 定义前调用 → 报错(没有提升)
-// notYet(1, 2); // ReferenceError
-const notYet = function (a, b) { return a + b; };</code></pre>
-
-      <div class="func-demo">
-        <h3>③ 函数表达式：先定义后调用 vs 先调用</h3>
+        <h3>实测：先定义后调用 vs 定义前调用</h3>
         <p id="func-expr-ok"></p>
         <p id="func-expr-err"></p>
       </div>
@@ -118,7 +113,7 @@ const notYet = function (a, b) { return a + b; };</code></pre>
             <tr>
               <td>写法</td>
               <td><code>function add(a, b) { … }</code></td>
-              <td><code>const addExpr = function (a, b) { … };</code></td>
+              <td><code>const sub = function (a, b) { … };</code></td>
             </tr>
             <tr>
               <td>函数提升</td>
@@ -128,13 +123,72 @@ const notYet = function (a, b) { return a + b; };</code></pre>
             <tr>
               <td>名字</td>
               <td>函数名 <code>add</code></td>
-              <td>变量名 <code>addExpr</code>，函数本身可匿名</td>
+              <td>变量名 <code>sub</code>，函数本身可匿名</td>
             </tr>
           </tbody>
         </table>
       </div>
+    </section>
 
-      <label class="func-toggle"><input type="checkbox" id="func-print"> 把三个实测结果打印到控制台</label>
+    <!-- 3. ES6 箭头函数 -->
+    <section class="panel func-panel">
+      <h2>⚡ 3. ES6 箭头函数（简写，适合回调）</h2>
+      <p class="day-sub">单表达式可省略 <code>{}</code> 和 <code>return</code>；<a href="forEach.html">forEach演示</a> 里的回调就是箭头简写</p>
+
+      <form class="func-form" id="mul-form">
+        <div class="form-row">
+          <label for="mul-a">实参 a</label>
+          <input type="number" id="mul-a" step="any" value="6" required>
+        </div>
+        <div class="form-row">
+          <label for="mul-b">实参 b</label>
+          <input type="number" id="mul-b" step="any" value="7" required>
+        </div>
+        <button type="submit" class="btn">调用 mul</button>
+      </form>
+      <p class="day-tip" id="mul-tip"></p>
+      <p class="func-out" id="mul-out"></p>
+
+      <pre class="func-code"><code>const mul = (a, b) => a * b;
+console.log(mul(6, 7)); // 42</code></pre>
+    </section>
+
+    <!-- 4. 无参函数、带默认参数 -->
+    <section class="panel func-panel">
+      <h2>🙋 4. 无参函数、带默认参数</h2>
+      <p class="day-sub">不传参时<strong>默认参数生效</strong>；传参则覆盖默认值。留空点按钮 = 调用 sayHello()</p>
+
+      <form class="func-form" id="hello-form">
+        <div class="form-row">
+          <label for="hello-name">名字（留空用默认值"同学"）</label>
+          <input type="text" id="hello-name" maxlength="12" placeholder="同学">
+        </div>
+        <button type="submit" class="btn">调用 sayHello</button>
+      </form>
+      <p class="func-out" id="hello-out"></p>
+
+      <pre class="func-code"><code>function sayHello(name = "同学") {
+  console.log(`你好, ${name}!`);
+}
+sayHello();         // 你好, 同学!（默认参数生效）
+sayHello("吴同学"); // 你好, 吴同学!（传参覆盖默认值）</code></pre>
+    </section>
+
+    <!-- 5. 要点实测 -->
+    <section class="panel func-panel">
+      <h2>📌 要点实测（页面直接跑给你看）</h2>
+      <p class="day-sub">结果由 js/function.js 真实执行得出；勾选开关可把结果打印到控制台</p>
+
+      <div class="func-demo">
+        <h3>① 函数提升：先调用，后定义</h3>
+        <p id="func-hoist"></p>
+      </div>
+      <div class="func-demo">
+        <h3>② 不写 return：默认返回 undefined</h3>
+        <p id="func-undef"></p>
+      </div>
+
+      <label class="func-toggle"><input type="checkbox" id="func-print"> 把实测结果打印到控制台</label>
 
       <div class="func-points">
         <p>⚠️ 重点：</p>
@@ -142,7 +196,9 @@ const notYet = function (a, b) { return a + b; };</code></pre>
           <li><code>function</code> 关键字定义</li>
           <li>先定义，后调用；<strong>声明式函数有函数提升，可以先调用再定义</strong></li>
           <li><code>return</code> 负责返回值；不写 return，默认返回 <code>undefined</code></li>
-          <li>形参是定义时的占位（a、b），实参是调用时传的值（10、20）</li>
+          <li>函数表达式<strong>没有提升，必须先定义再调用</strong></li>
+          <li>箭头函数简写适合回调：<code>(a, b) => a * b</code> 省略 {} 与 return</li>
+          <li>默认参数：缺省时生效，传参覆盖；模板字符串 <code>`你好, ${name}!`</code> 用反引号</li>
         </ul>
       </div>
     </section>
