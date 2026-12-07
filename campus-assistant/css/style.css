@@ -835,6 +835,177 @@ section[id] {
   border-radius: 6px;
 }
 
+/* 4.9 forEach 遍历数组（pages/forEach.html + js/forEach.js） */
+.foreach-card {
+  padding: 36px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2));
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: rise .5s ease backwards;
+}
+
+.foreach-result {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--c-gold);
+}
+
+.foreach-expr {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+  margin: 8px 0 4px;
+}
+
+.foreach-note {
+  font-size: 14px;
+  color: #cdd3ff;
+}
+
+.foreach-panel {
+  margin-top: 24px;
+}
+
+.foreach-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.foreach-form .form-row {
+  flex: 1 1 200px;
+}
+
+/* 遍历结果列表：下标圆点 + 值 */
+.foreach-list {
+  list-style: none;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.foreach-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--c-card);
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(14, 14, 96, .08);
+  animation: rise .3s ease backwards;
+}
+
+.foreach-index {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--c-primary-2);
+  color: #fff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foreach-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.foreach-console-tip {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+/* 课件同款深色代码块 */
+.foreach-code {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: #1c1c3c;
+  color: #dfe3ff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.foreach-table-title {
+  margin: 18px 0 8px;
+  font-size: 16px;
+  color: var(--c-primary);
+}
+
+.foreach-table-wrap {
+  overflow-x: auto;
+}
+
+.foreach-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: var(--c-card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(14, 14, 96, .08);
+}
+
+.foreach-table th,
+.foreach-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e6ebf5;
+}
+
+.foreach-table th {
+  background-color: var(--c-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.foreach-table tr:last-child td {
+  border-bottom: none;
+}
+
+.foreach-table code {
+  background-color: #eef3fe;
+  color: var(--c-primary-2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.foreach-points {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+.foreach-points ul {
+  padding-left: 20px;
+  margin-top: 6px;
+}
+
+.foreach-points li {
+  margin: 4px 0;
+}
+
+.foreach-points code {
+  background-color: #eef3fe;
+  color: var(--c-primary-2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
 /* ---------- 5. 关键帧动画 ---------- */
 /* 轮播图：三张图交叉淡入淡出，12s 一轮 */
 @keyframes fade {
@@ -971,6 +1142,18 @@ section[id] {
   }
 
   .day-expr {
+    font-size: 15px;
+  }
+
+  .foreach-card {
+    padding: 28px 16px;
+  }
+
+  .foreach-result {
+    font-size: 32px;
+  }
+
+  .foreach-expr {
     font-size: 15px;
   }
 }

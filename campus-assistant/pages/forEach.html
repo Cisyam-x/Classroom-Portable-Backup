@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>forEach遍历数组 - 校园助手</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#news">校园资讯</a>
+        <a href="../index.html#courses">课程表</a>
+        <a href="clock.html">校园时钟</a>
+        <a href="age.html">成年判断</a>
+        <a href="day.html">星期判断</a>
+        <a href="forEach.html" class="active">forEach演示</a>
+        <a href="profile.html">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <main class="container main-single">
+    <!-- 结果卡片：由 js/forEach.js 用 arr.length 更新 -->
+    <section class="foreach-card">
+      <p class="foreach-result" id="foreach-result">🍎 共 3 项</p>
+      <p class="foreach-expr" id="foreach-expr">arr.length = 3 → forEach 回调执行 3 次</p>
+      <p class="foreach-note">数组方法：按下标 0 → length-1 逐项调用回调，不能 break / continue</p>
+    </section>
+
+    <!-- 添加元素重跑 + 课件同款代码展示 + 对比表格 -->
+    <section class="panel foreach-panel">
+      <h2>🔁 forEach 遍历数组（循环 · 数组方法）</h2>
+      <p class="day-sub">专门遍历数组，语法简洁；<strong>不能用 break / continue 跳出</strong>（想要中断不适合用它）</p>
+
+      <form class="foreach-form" id="foreach-form">
+        <div class="form-row">
+          <label for="foreach-input">往数组里添加一项，重跑 forEach</label>
+          <input type="text" id="foreach-input" maxlength="12" placeholder="如：葡萄">
+        </div>
+        <button type="submit" class="btn">添加并重跑</button>
+      </form>
+      <p class="day-tip" id="foreach-tip"></p>
+
+      <!-- 遍历结果列表：由 js/forEach.js 渲染 -->
+      <ul class="foreach-list" id="foreach-list"></ul>
+      <p class="foreach-console-tip">按 F12 打开控制台：页面加载时输出课件同款 6 行（function 版 3 行 + 箭头版 3 行）；点"添加并重跑"会再输出一轮。</p>
+
+      <pre class="foreach-code"><code>const arr = ['苹果','香蕉','橙子']
+arr.forEach(function(item, index){
+  console.log('forEach 下标:', index, '值:', item)
+})
+
+// 箭头函数简写
+arr.forEach((item,index)=>console.log(index,item))</code></pre>
+
+      <h3 class="foreach-table-title">📊 循环写法对比</h3>
+      <div class="foreach-table-wrap">
+        <table class="foreach-table">
+          <thead>
+            <tr>
+              <th>写法</th>
+              <th>类别</th>
+              <th>break / continue</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>for</code></td>
+              <td>流程控制关键字</td>
+              <td>✅ 支持</td>
+              <td>通用循环，需要下标 / 自定义步长</td>
+            </tr>
+            <tr>
+              <td><code>for...of</code></td>
+              <td>流程控制关键字（ES6）</td>
+              <td>✅ 支持</td>
+              <td>遍历数组 / 字符串 / Map / Set 的值</td>
+            </tr>
+            <tr>
+              <td><code>forEach</code></td>
+              <td>数组方法</td>
+              <td>❌ 不支持</td>
+              <td>简单遍历数组，回调处理每一项</td>
+            </tr>
+            <tr>
+              <td><code>for...in</code></td>
+              <td>流程控制关键字</td>
+              <td>✅ 支持</td>
+              <td>遍历对象的键（不推荐遍历数组）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="foreach-points">
+        <p>⚠️ 重点：</p>
+        <ul>
+          <li>专门遍历数组，语法简洁；回调参数依次是 <code>(item, index)</code>，第三参是数组本身</li>
+          <li><strong>不能用 break / continue 跳出</strong>（想要中断不适合用它）；需要中断改用 <code>for</code> / <code>for...of</code></li>
+          <li>是数组方法，不是原生流程控制关键字，对象、普通数字不能直接用</li>
+          <li>回调里改 <code>item</code> 不会改原数组（基本类型按值传递）；要改原数组用下标 <code>arr[index]</code></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+  <!-- 单独的 JS 文件：forEach 遍历数组 -->
+  <script src="../js/forEach.js"></script>
+
+</body>
+
+</html>
