@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数组 - 校园助手</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#news">校园资讯</a>
+        <a href="../index.html#courses">课程表</a>
+        <a href="clock.html">校园时钟</a>
+        <a href="age.html">成年判断</a>
+        <a href="day.html">星期判断</a>
+        <a href="forEach.html">forEach演示</a>
+        <a href="forof.html">for...of演示</a>
+        <a href="function.html">函数</a>
+        <a href="array.html" class="active">数组</a>
+        <a href="profile.html">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <main class="container main-single">
+    <!-- 结果卡片：由 js/array.js 随 fruit 变化更新 -->
+    <section class="arr-card">
+      <p class="arr-result" id="arr-result">🍉 2 项</p>
+      <p class="arr-expr" id="arr-expr">fruit = ['香蕉', '橙子']</p>
+      <p class="arr-note">数组：存储多个数据的容器 · push/pop 改原数组，map/filter 返回新数组</p>
+    </section>
+
+    <!-- 1. 增删四件套 + forEach 遍历 -->
+    <section class="panel arr-panel">
+      <h2>🍉 1. 增删四件套 + forEach 遍历</h2>
+      <p class="day-sub">push 尾部追加 / pop 末尾删除 / unshift 头部添加 / shift 删除第一个；点按钮真实操作 fruit 数组</p>
+
+      <div class="arr-play">
+        <div class="form-row">
+          <label for="arr-input">push / unshift 的内容</label>
+          <input type="text" id="arr-input" maxlength="12" placeholder="如：葡萄">
+        </div>
+        <button type="button" class="btn btn-sm" id="arr-push">push 追加</button>
+        <button type="button" class="btn btn-sm" id="arr-pop">pop 删尾</button>
+        <button type="button" class="btn btn-sm" id="arr-unshift">unshift 加头</button>
+        <button type="button" class="btn btn-sm" id="arr-shift">shift 删头</button>
+      </div>
+      <p class="day-tip" id="arr-tip"></p>
+
+      <ul class="arr-list" id="arr-list"></ul>
+      <ul class="arr-foreach" id="arr-foreach"></ul>
+
+      <pre class="arr-code"><code>let fruit = ["香蕉", "橙子"];
+
+fruit.push("葡萄");    // 尾部追加
+console.log(fruit); // ['香蕉', '橙子', '葡萄']
+
+fruit.pop();          // 删除最后一个
+fruit.unshift("西瓜"); // 头部添加
+fruit.shift();        // 删除第一个
+
+// 遍历数组 forEach（经常和函数搭配！）
+fruit.forEach(function(item, index){
+  console.log(`下标${index}: ${item}`)
+})</code></pre>
+      <p class="arr-console-tip">按 F12 打开控制台：页面加载时输出课件同款 7 行；playground 每操作一步打印当前 fruit。</p>
+    </section>
+
+    <!-- 2. map 转换 -->
+    <section class="panel arr-panel">
+      <h2>✖️ 2. map：遍历并返回新数组</h2>
+      <p class="day-sub"><strong>不修改原数组</strong>；改倍数点按钮，看 newArr 变化而 numArr 不变</p>
+
+      <form class="arr-form" id="map-form">
+        <div class="form-row">
+          <label for="map-k">倍数 item * k</label>
+          <input type="number" id="map-k" step="any" value="2" required>
+        </div>
+        <button type="submit" class="btn">重算 map</button>
+      </form>
+      <p class="arr-out" id="map-out"></p>
+
+      <pre class="arr-code"><code>// map: 遍历并返回新数组（不修改原数组）
+let numArr = [1,2,3];
+let newArr = numArr.map( item => item * 2 )
+console.log(newArr) // [2,4,6]</code></pre>
+    </section>
+
+    <!-- 3. filter 筛选（PPT 高阶方法） -->
+    <section class="panel arr-panel">
+      <h2>🔍 3. filter：筛选返回新数组</h2>
+      <p class="day-sub">课件 PPT 同款：courses 三门课，<code>c.length > 3</code> 筛出长名字；改阈值点按钮重算</p>
+
+      <form class="arr-form" id="filter-form">
+        <div class="form-row">
+          <label for="filter-n">长度阈值 c.length &gt; n</label>
+          <input type="number" id="filter-n" step="1" value="3" required>
+        </div>
+        <button type="submit" class="btn">重算 filter</button>
+      </form>
+      <p class="arr-out" id="filter-out"></p>
+      <p class="arr-out" id="names-out"></p>
+
+      <pre class="arr-code"><code>// 高阶方法（最常用）
+const courses = ['前端开发', '数据库', '英语'];
+courses.forEach(course => console.log(course)); // 遍历
+const names = courses.map(c => `课程: ${c}`); // 转换
+const longNames = courses.filter(c => c.length > 3); // 筛选</code></pre>
+    </section>
+
+    <!-- 4. includes / join -->
+    <section class="panel arr-panel">
+      <h2>❓ 4. includes 是否包含 / join 拼接字符串</h2>
+      <p class="day-sub">includes 返回<strong>布尔值</strong>；join 把数组拼成字符串（分隔符自己定）</p>
+
+      <form class="arr-form" id="inc-form">
+        <div class="form-row">
+          <label for="inc-input">查一门课（默认 英语）</label>
+          <input type="text" id="inc-input" maxlength="12" placeholder="英语">
+        </div>
+        <button type="submit" class="btn">includes 检查</button>
+        <button type="button" class="btn" id="join-btn">join 拼接</button>
+      </form>
+      <p class="arr-out" id="inc-out"></p>
+      <p class="arr-out" id="join-out"></p>
+
+      <pre class="arr-code"><code>courses.includes('英语') // true 是否包含
+courses.join(', ')       // '前端开发, 数据库, 英语' 拼接成字符串</code></pre>
+    </section>
+
+    <!-- 5. 方法速查 + 重点 -->
+    <section class="panel arr-panel">
+      <h2>📊 方法速查（课件 PPT 同款）</h2>
+      <div class="arr-table-wrap">
+        <table class="arr-table">
+          <thead>
+            <tr>
+              <th>方法</th>
+              <th>作用</th>
+              <th>示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>push()</code></td>
+              <td>末尾添加</td>
+              <td><code>arr.push('新课程')</code></td>
+            </tr>
+            <tr>
+              <td><code>pop()</code></td>
+              <td>末尾删除</td>
+              <td><code>arr.pop()</code></td>
+            </tr>
+            <tr>
+              <td><code>includes()</code></td>
+              <td>是否包含</td>
+              <td><code>arr.includes('英语') → true</code></td>
+            </tr>
+            <tr>
+              <td><code>join()</code></td>
+              <td>拼接成字符串</td>
+              <td><code>arr.join(', ')</code></td>
+            </tr>
+            <tr>
+              <td><code>forEach/map/filter</code></td>
+              <td>遍历/转换/筛选</td>
+              <td><code>courses.map(c => c.name)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="arr-points">
+        <p>⚠️ 重点：</p>
+        <ul>
+          <li>数组是存储多个数据的容器；课程列表、资讯列表都是数组</li>
+          <li><code>push/pop/unshift/shift</code> <strong>修改原数组</strong>；<code>map/filter</code> <strong>返回新数组</strong>，不改原数组</li>
+          <li><code>forEach</code> 用于遍历渲染（搭配回调函数），<code>filter</code> 用于筛选数据</li>
+          <li><code>includes</code> 返回布尔值；<code>join</code> 返回字符串，不再是数组</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+  <!-- 单独的 JS 文件：数组 -->
+  <script src="../js/array.js"></script>
+
+</body>
+
+</html>
