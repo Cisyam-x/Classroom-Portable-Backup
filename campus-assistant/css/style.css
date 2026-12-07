@@ -1159,6 +1159,163 @@ section[id] {
   border-radius: 6px;
 }
 
+/* 4.11 函数（pages/function.html + js/function.js） */
+.func-card {
+  padding: 36px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2));
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: rise .5s ease backwards;
+}
+
+.func-result {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--c-gold);
+}
+
+.func-expr {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+  margin: 8px 0 4px;
+}
+
+.func-note {
+  font-size: 14px;
+  color: #cdd3ff;
+}
+
+.func-panel {
+  margin-top: 24px;
+}
+
+.func-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.func-form .form-row {
+  flex: 1 1 120px;
+}
+
+/* 课件同款深色代码块 */
+.func-code {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: #1c1c3c;
+  color: #dfe3ff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* 要点实测结果卡 */
+.func-demo {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: var(--c-card);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(14, 14, 96, .08);
+}
+
+.func-demo h3 {
+  font-size: 15px;
+  color: var(--c-primary);
+  margin-bottom: 6px;
+}
+
+.func-demo p {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  color: var(--c-primary-2);
+  margin: 4px 0;
+}
+
+.func-table-title {
+  margin: 18px 0 8px;
+  font-size: 16px;
+  color: var(--c-primary);
+}
+
+.func-table-wrap {
+  overflow-x: auto;
+}
+
+.func-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: var(--c-card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(14, 14, 96, .08);
+}
+
+.func-table th,
+.func-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e6ebf5;
+}
+
+.func-table th {
+  background-color: var(--c-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.func-table tr:last-child td {
+  border-bottom: none;
+}
+
+.func-table code {
+  background-color: #eef3fe;
+  color: var(--c-primary-2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.func-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.func-points {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+.func-points ul {
+  padding-left: 20px;
+  margin-top: 6px;
+}
+
+.func-points li {
+  margin: 4px 0;
+}
+
+.func-points code {
+  background-color: #eef3fe;
+  color: var(--c-primary-2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
 /* ---------- 5. 关键帧动画 ---------- */
 /* 轮播图：三张图交叉淡入淡出，12s 一轮 */
 @keyframes fade {
@@ -1326,6 +1483,18 @@ section[id] {
   }
 
   .forof-expr {
+    font-size: 15px;
+  }
+
+  .func-card {
+    padding: 28px 16px;
+  }
+
+  .func-result {
+    font-size: 32px;
+  }
+
+  .func-expr {
     font-size: 15px;
   }
 }

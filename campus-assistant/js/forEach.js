@@ -15,6 +15,20 @@ arr.forEach(function(item, index){
 /* ---------- 2. 课件示例：箭头函数简写 ---------- */
 // 箭头函数简写
 arr.forEach((item,index)=>console.log(index,item))
+const arr1 = ["张三", "李四", "王五"];
+for (let item of arr1) {
+  console.log(item); // 只能输出元素: 张三、李四、王五
+}
+// 定义函数: 计算两个数的和
+function add(a, b) {
+  // a、b 叫形参 (形式参数)
+  let sum = a + b;
+  return sum; // return 返回结果, 函数到此结束
+}
+
+// 调用函数: 传入实参
+let res = add(10, 20);
+console.log(res); // 输出 30
 
 /* ---------- 3. 页面展示增强 ----------
    只有 pages/forEach.html 里有对应元素时才运行；

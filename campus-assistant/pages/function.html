@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>函数 - 校园助手</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#news">校园资讯</a>
+        <a href="../index.html#courses">课程表</a>
+        <a href="clock.html">校园时钟</a>
+        <a href="age.html">成年判断</a>
+        <a href="day.html">星期判断</a>
+        <a href="forEach.html">forEach演示</a>
+        <a href="forof.html">for...of演示</a>
+        <a href="function.html" class="active">函数演示</a>
+        <a href="profile.html">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <main class="container main-single">
+    <!-- 结果卡片：由 js/function.js 调用 add 后更新 -->
+    <section class="func-card">
+      <p class="func-result" id="func-result">🧮 30</p>
+      <p class="func-expr" id="func-expr">add(10, 20) → return sum</p>
+      <p class="func-note">function 关键字定义 · return 返回结果，函数到此结束</p>
+    </section>
+
+    <!-- 1. 函数声明：课件同款 add + 传实参调用 -->
+    <section class="panel func-panel">
+      <h2>🧮 函数声明（function 关键字）</h2>
+      <p class="day-sub">先定义，后调用；<strong>声明式函数有函数提升，可以先调用再定义</strong>。改两个实参，点按钮调用 add</p>
+
+      <form class="func-form" id="func-form">
+        <div class="form-row">
+          <label for="func-a">实参 a</label>
+          <input type="number" id="func-a" step="any" value="10" required>
+        </div>
+        <div class="form-row">
+          <label for="func-b">实参 b</label>
+          <input type="number" id="func-b" step="any" value="20" required>
+        </div>
+        <button type="submit" class="btn">调用 add</button>
+      </form>
+      <p class="day-tip" id="func-tip"></p>
+
+      <pre class="func-code"><code>// 定义函数: 计算两个数的和
+function add(a, b) {
+  // a、b 叫形参 (形式参数)
+  let sum = a + b;
+  return sum; // return 返回结果, 函数到此结束
+}
+
+// 调用函数: 传入实参
+let res = add(10, 20);
+console.log(res); // 输出 30</code></pre>
+    </section>
+
+    <!-- 2. 三个要点实测 -->
+    <section class="panel func-panel">
+      <h2>📌 要点实测（页面直接跑给你看）</h2>
+      <p class="day-sub">结果由 js/function.js 真实执行得出；勾选底部开关可把结果打印到控制台</p>
+
+      <div class="func-demo">
+        <h3>① 函数提升：先调用，后定义</h3>
+        <p id="func-hoist"></p>
+      </div>
+      <div class="func-demo">
+        <h3>② 不写 return：默认返回 undefined</h3>
+        <p id="func-undef"></p>
+      </div>
+    </section>
+
+    <!-- 3. 函数表达式 -->
+    <section class="panel func-panel">
+      <h2>📦 函数表达式（函数当值赋给变量）</h2>
+      <p class="day-sub">函数表达式<strong>没有提升</strong>，必须先定义后调用；定义前调用会报错</p>
+
+      <pre class="func-code"><code>// 函数表达式: 函数当值, 赋给变量
+const addExpr = function (a, b) {
+  return a + b;
+};
+const exprOk = addExpr(3, 4); // 7, 先定义后调用
+
+// 定义前调用 → 报错(没有提升)
+// notYet(1, 2); // ReferenceError
+const notYet = function (a, b) { return a + b; };</code></pre>
+
+      <div class="func-demo">
+        <h3>③ 函数表达式：先定义后调用 vs 先调用</h3>
+        <p id="func-expr-ok"></p>
+        <p id="func-expr-err"></p>
+      </div>
+
+      <h3 class="func-table-title">📊 声明 vs 表达式</h3>
+      <div class="func-table-wrap">
+        <table class="func-table">
+          <thead>
+            <tr>
+              <th>对比</th>
+              <th>函数声明</th>
+              <th>函数表达式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>写法</td>
+              <td><code>function add(a, b) { … }</code></td>
+              <td><code>const addExpr = function (a, b) { … };</code></td>
+            </tr>
+            <tr>
+              <td>函数提升</td>
+              <td>✅ 有，可先调用再定义</td>
+              <td>❌ 没有，必须先定义后调用</td>
+            </tr>
+            <tr>
+              <td>名字</td>
+              <td>函数名 <code>add</code></td>
+              <td>变量名 <code>addExpr</code>，函数本身可匿名</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <label class="func-toggle"><input type="checkbox" id="func-print"> 把三个实测结果打印到控制台</label>
+
+      <div class="func-points">
+        <p>⚠️ 重点：</p>
+        <ul>
+          <li><code>function</code> 关键字定义</li>
+          <li>先定义，后调用；<strong>声明式函数有函数提升，可以先调用再定义</strong></li>
+          <li><code>return</code> 负责返回值；不写 return，默认返回 <code>undefined</code></li>
+          <li>形参是定义时的占位（a、b），实参是调用时传的值（10、20）</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+  <!-- 单独的 JS 文件：函数 -->
+  <script src="../js/function.js"></script>
+
+</body>
+
+</html>
