@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for...of循环 - 校园助手</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- 固定导航 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="logo">🚋 校园助手</p>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#news">校园资讯</a>
+        <a href="../index.html#courses">课程表</a>
+        <a href="clock.html">校园时钟</a>
+        <a href="age.html">成年判断</a>
+        <a href="day.html">星期判断</a>
+        <a href="forEach.html">forEach演示</a>
+        <a href="forof.html" class="active">for...of演示</a>
+        <a href="profile.html">个人中心</a>
+      </nav>
+      <p class="header-actions"><a href="login.html" class="btn btn-sm">登录</a></p>
+    </div>
+  </header>
+
+  <main class="container main-single">
+    <!-- 结果卡片：由 js/forof.js 用 arr.length 更新 -->
+    <section class="forof-card">
+      <p class="forof-result" id="forof-result">🚶 遍历 3 人</p>
+      <p class="forof-expr" id="forof-expr">for (let item of arr) → 循环体执行 3 次</p>
+      <p class="forof-note">for...of 是流程控制关键字（ES6）：能 break / continue，这点和 forEach 不同</p>
+    </section>
+
+    <!-- 1. 普通 for...of：只有值，没有下标 -->
+    <section class="panel forof-panel">
+      <h2>🚶 普通 for...of（只有值，没有下标）</h2>
+      <p class="day-sub">直接遍历数组的<strong>值</strong>，语法比 for 简洁；缺点：不知道当前元素是第几个（没有索引）</p>
+
+      <pre class="forof-code"><code>const arr = ["张三", "李四", "王五"];
+for (let item of arr) {
+  console.log(item); // 只能输出元素：张三、李四、王五
+}</code></pre>
+
+      <!-- 遍历结果：只有值 -->
+      <ul class="forof-list" id="forof-values"></ul>
+      <p class="forof-console-tip">控制台课件同款 3 行：张三 / 李四 / 王五。想要下标？看下一节 👇</p>
+    </section>
+
+    <!-- 2. entries() + 解构赋值：下标 + 值一起拿 -->
+    <section class="panel forof-panel">
+      <h2>🔢 entries() + 解构赋值（下标 + 值）</h2>
+      <p class="day-sub">如果想要【下标 + 值】一起获取，就用 <strong>数组.entries()</strong>，配合 <strong>for...of + 解构赋值</strong></p>
+
+      <pre class="forof-code"><code>// arr 同上：["张三", "李四", "王五"]
+// entries() 返回迭代器，每轮产出 [下标, 值]
+for (let [index, item] of arr.entries()) {
+  console.log('下标:', index, '值:', item);
+}</code></pre>
+
+      <!-- 遍历结果：下标 + 值 -->
+      <ul class="forof-list" id="forof-pairs"></ul>
+      <p class="forof-console-tip">控制台再输出 3 行：下标: 0 值: 张三 …… <code>[index, item]</code> 就是解构赋值：把每轮的 [下标, 值] 一次接进两个变量。</p>
+    </section>
+
+    <!-- 3. break / continue：for...of 能中断，forEach 不能 -->
+    <section class="panel forof-panel">
+      <h2>✂️ break / continue（forEach 做不到）</h2>
+      <p class="day-sub">勾选后重跑循环，观察输出变化；与 <a href="forEach.html">forEach演示</a> 对照：forEach 里写 break / continue 会直接报错</p>
+
+      <pre class="forof-code"><code>for (let [index, item] of arr.entries()) {
+  if (index === 1) break;      // 立即停止，后面不再跑
+  // if (index === 1) continue; // 跳过本轮，进入下一轮
+  console.log(index, item);
+}</code></pre>
+
+      <label class="forof-toggle"><input type="checkbox" id="forof-break"> 下标 1（李四）处 break：立即停止</label>
+      <label class="forof-toggle"><input type="checkbox" id="forof-continue"> 下标 1（李四）处 continue：跳过本轮</label>
+      <p class="forof-row" id="forof-bcrow">演示输出：<strong id="forof-bcout"></strong></p>
+
+      <div class="forof-points">
+        <p>⚠️ 重点：</p>
+        <ul>
+          <li><code>for...of</code> 是流程控制关键字（ES6），<strong>能 break / continue</strong>；<code>forEach</code> 是数组方法，不能</li>
+          <li><code>entries()</code> 是数组方法，返回迭代器；配合 <code>for...of</code> + 解构赋值才能拿到下标 + 值</li>
+          <li>普通 <code>for...of</code> 只有值没有下标；只想要下标可以用 <code>arr.keys()</code></li>
+          <li><code>for...of</code> 还能遍历字符串、Map、Set；普通对象不可迭代，不能直接用</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：版权 -->
+  <footer class="site-footer">
+    <p>© 2026 校园助手 · 学习交流平台</p>
+    <p>HTML 管结构，CSS 管表现，各司其职。</p>
+  </footer>
+
+  <!-- 单独的 JS 文件：for...of 循环 -->
+  <script src="../js/forof.js"></script>
+
+</body>
+
+</html>

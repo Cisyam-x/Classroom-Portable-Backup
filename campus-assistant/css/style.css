@@ -1006,6 +1006,157 @@ section[id] {
   border-radius: 6px;
 }
 
+/* 4.10 for...of 循环（pages/forof.html + js/forof.js） */
+.forof-card {
+  padding: 36px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-primary-2));
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: rise .5s ease backwards;
+}
+
+.forof-result {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--c-gold);
+}
+
+.forof-expr {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+  margin: 8px 0 4px;
+}
+
+.forof-note {
+  font-size: 14px;
+  color: #cdd3ff;
+}
+
+.forof-panel {
+  margin-top: 24px;
+}
+
+/* 遍历结果列表：下标圆点 + 值（普通 for...of 列表只有值） */
+.forof-list {
+  list-style: none;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.forof-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--c-card);
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(14, 14, 96, .08);
+  animation: rise .3s ease backwards;
+}
+
+.forof-index {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--c-primary-2);
+  color: #fff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forof-value {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.forof-console-tip {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+.forof-console-tip code {
+  background-color: #eef3fe;
+  color: var(--c-primary-2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* 课件同款深色代码块 */
+.forof-code {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: #1c1c3c;
+  color: #dfe3ff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.forof-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.forof-row {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--c-accent);
+  border-radius: 8px;
+  background-color: #fff7ee;
+  font-size: 14px;
+}
+
+.forof-row.show {
+  display: block;
+}
+
+.forof-row strong {
+  color: #e74c3c;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.forof-points {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+.forof-points ul {
+  padding-left: 20px;
+  margin-top: 6px;
+}
+
+.forof-points li {
+  margin: 4px 0;
+}
+
+.forof-points code {
+  background-color: #eef3fe;
+  color: var(--c-primary-2);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
 /* ---------- 5. 关键帧动画 ---------- */
 /* 轮播图：三张图交叉淡入淡出，12s 一轮 */
 @keyframes fade {
@@ -1154,6 +1305,18 @@ section[id] {
   }
 
   .foreach-expr {
+    font-size: 15px;
+  }
+
+  .forof-card {
+    padding: 28px 16px;
+  }
+
+  .forof-result {
+    font-size: 32px;
+  }
+
+  .forof-expr {
     font-size: 15px;
   }
 }
