@@ -99,7 +99,7 @@ h2 {
   display: flex;
   flex: 1;
   flex-wrap: wrap;   /* 宽度不够时按整项换行，不挤断文字 */
-  gap: 4px 18px;
+  gap: 4px 12px;
 }
 
 .main-nav a {
@@ -1390,17 +1390,24 @@ section[id] {
   }
 }
 
-/* 中屏（769~960px）：导航 9 项需换行成两行，给固定导航留高度 */
-@media (min-width: 769px) and (max-width: 960px) {
+/* 中屏（769~1023px）：导航 10 项需换行成两行，给固定导航留高度 */
+@media (min-width: 769px) and (max-width: 1023px) {
   :root {
     --header-h: 92px;
+  }
+}
+
+/* 窄屏（481~714px）：导航换行成两行 + logo 行，共三行高度 */
+@media (min-width: 481px) and (max-width: 714px) {
+  :root {
+    --header-h: 136px;
   }
 }
 
 /* 小屏手机 */
 @media (max-width: 480px) {
   :root {
-    --header-h: 120px; /* 导航 6 项可能换行成两行，给固定导航多留高度 */
+    --header-h: 136px; /* logo 行 + 导航两行，给固定导航留高度 */
   }
 
   .carousel {
@@ -1496,6 +1503,13 @@ section[id] {
 
   .func-expr {
     font-size: 15px;
+  }
+}
+
+/* 超小屏（≤370px）：导航换行成三行 */
+@media (max-width: 370px) {
+  :root {
+    --header-h: 176px;
   }
 }
 
